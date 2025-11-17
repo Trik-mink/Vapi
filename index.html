@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Roc Spirit Assistant</title>
+
+    <script
+      src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js"
+      async
+      type="text/javascript"
+    ></script>
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+
+      :root {
+        --safe-top: env(safe-area-inset-top, 0px);
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+        --safe-left: env(safe-area-inset-left, 0px);
+        --safe-right: env(safe-area-inset-right, 0px);
+      }
+
+      body {
+        /* viewport + safe areas */
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        background-color: #050816;
+        background-image: url("./background1.png");
+        background-repeat: repeat;
+        background-size: 600px auto;
+        background-position: center;
+        color: white;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+          sans-serif;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        /* safe-area padding + a little margin around card */
+        padding: calc(var(--safe-top) + 12px) calc(var(--safe-right) + 12px)
+          calc(var(--safe-bottom) + 12px) calc(var(--safe-left) + 12px);
+        box-sizing: border-box;
+      }
+
+      vapi-widget {
+        flex: 0 1 auto;
+        width: clamp(280px, 70vw, 420px);
+        /* Make the card a bit shorter than full height so corners are visible */
+        height: clamp(
+          520px,
+          calc(70vh - var(--safe-top) - var(--safe-bottom)),
+          640px
+        );
+        max-width: 100%;
+        box-sizing: border-box;
+
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+        margin-left: min(5vw, 32px);
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: calc(var(--safe-top) + 10px) 10px
+            calc(var(--safe-bottom) + 10px);
+        }
+
+        vapi-widget {
+          width: 90vw;
+          max-width: 360px;
+          /* a bit smaller on very small devices */
+          height: clamp(
+            420px,
+            calc(65vh - var(--safe-top) - var(--safe-bottom)),
+            560px
+          );
+          border-radius: 20px;
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <vapi-widget
+      id="roc-widget"
+      public-key="08d81857-f729-4f89-813c-2f3db5cebc93"
+      assistant-id="0b09a0ee-f923-4dab-81a7-1c89a5569917"
+      mode="voice"
+      size="compact"
+      theme="dark"
+      title="Roc Spirit Assistant"
+      cta-button-text="Start talking"
+    >
+    </vapi-widget>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const character = (params.get("character") || "rocky").toLowerCase();
+
+      const titles = {
+        rocky: "Talk to Rocky",
+        ghost: "Talk to the Ghost",
+        flower: "Talk to the Dandelion Spirit",
+        teacher: "Talk to the Professor",
+      };
+
+      const intros = {
+        rocky:
+          "Character: Rocky. You are Rocky, the energetic Yellowjacket mascot. Greet the student and act as Rocky.",
+        ghost:
+          "Character: Ghost. You are the campus ghost. Greet the student and act as the ghost.",
+        flower:
+          "Character: Flower. You are the Dandelion Spirit. Greet the student and act as the spirit.",
+        teacher:
+          "Character: Teacher. You are a wise professor. Greet the student and act as the professor.",
+      };
+
+      const widget = document.getElementById("roc-widget");
+      widget.setAttribute("title", titles[character] || titles.rocky);
+      widget.setAttribute("first-message", intros[character] || intros.rocky);
+    </script>
+  </body>
+</html>
